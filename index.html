@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Fizpolsky</title>
+<meta name="description" content="Audio engineer in Bern, Switzerland. Audio cleanup, restoration, mixing and mastering for content creators and videographers.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+/* === DESIGN TOKENS — dark-first, editorial audio brand === */
+:root {
+  --bg: #0a0a0b;
+  --bg2: #111113;
+  --bg3: #1a1a1e;
+  --fg: #e8e8ea;
+  --fg2: #9a9aab;
+  --fg3: #5a5a6a;
+  --accent: #4a9eff;
+  --accent2: #2a7ee8;
+  --border: rgba(255,255,255,0.08);
+  --hero-gradient: linear-gradient(to bottom, rgba(10,10,11,0) 0%, rgba(10,10,11,0.7) 60%, rgba(10,10,11,1) 100%);
+  color-scheme: dark;
+
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #f5f5f7;
+    --bg2: #ffffff;
+    --bg3: #e8e8ec;
+    --fg: #0a0a0b;
+    --fg2: #4a4a5a;
+    --fg3: #9a9aab;
+    --accent: #1a6fe0;
+    --accent2: #0d55b8;
+    --border: rgba(0,0,0,0.08);
+    --hero-gradient: linear-gradient(to bottom, rgba(245,245,247,0) 0%, rgba(245,245,247,0.7) 60%, rgba(245,245,247,1) 100%);
+    color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg: #f5f5f7;
+  --bg2: #ffffff;
+  --bg3: #e8e8ec;
+  --fg: #0a0a0b;
+  --fg2: #4a4a5a;
+  --fg3: #9a9aab;
+  --accent: #1a6fe0;
+  --accent2: #0d55b8;
+  --border: rgba(0,0,0,0.08);
+  --hero-gradient: linear-gradient(to bottom, rgba(245,245,247,0) 0%, rgba(245,245,247,0.7) 60%, rgba(245,245,247,1) 100%);
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* === NAV === */
+nav {
+  position: fixed;
+  top: env(safe-area-inset-top, 0px);
+  left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 1.1rem;
+  padding-left: max(24px, env(safe-area-inset-left, 0px));
+  padding-right: max(24px, env(safe-area-inset-right, 0px));
+  background: linear-gradient(to bottom, rgba(10,10,11,0.85) 0%, transparent 100%);
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) nav { background: linear-gradient(to bottom, rgba(245,245,247,0.85) 0%, transparent 100%); }
+}
+:root[data-theme="light"] nav { background: linear-gradient(to bottom, rgba(245,245,247,0.85) 0%, transparent 100%); }
+
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--fg2);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--fg); }
+
+/* === HERO === */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: calc(env(safe-area-inset-top, 0px) + 3rem);
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 70% 40%, rgba(74,158,255,0.07) 0%, transparent 70%),
+    var(--bg);
+}
+
+.hero-visual {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.studio-graphic {
+  width: 55%;
+  height: 100%;
+  position: relative;
+  opacity: 0.35;
+}
+
+@media (max-width: 700px) {
+  .studio-graphic { width: 100%; opacity: 0.15; }
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--hero-gradient);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding-left: max(24px, env(safe-area-inset-left, 0px));
+  padding-right: max(24px, env(safe-area-inset-right, 0px));
+  padding-bottom: 5rem;
+  max-width: 760px;
+}
+
+.hero-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1.2rem;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  font-weight: 700;
+  line-height: 1.07;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  margin-bottom: 1.5rem;
+  color: var(--fg);
+}
+
+.hero-title em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+.hero-body {
+  font-size: 1.05rem;
+  color: var(--fg2);
+  max-width: 520px;
+  line-height: 1.65;
+  margin-bottom: 2.5rem;
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  padding: 0.85rem 1.8rem;
+  border-radius: 100px;
+  transition: background 0.2s, transform 0.15s;
+}
+.hero-cta:hover { background: var(--accent2); transform: translateY(-1px); }
+
+/* === SECTIONS === */
+section {
+  padding-block: 5rem;
+  padding-left: max(24px, env(safe-area-inset-left, 0px));
+  padding-right: max(24px, env(safe-area-inset-right, 0px));
+}
+
+.section-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.section-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  text-wrap: balance;
+  color: var(--fg);
+  margin-bottom: 1rem;
+}
+
+.section-lead {
+  font-size: 1rem;
+  color: var(--fg2);
+  max-width: 580px;
+  line-height: 1.65;
+  margin-bottom: 3rem;
+}
+
+/* === WORK / BEFORE-AFTER === */
+#work { background: var(--bg); }
+
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.work-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.work-card-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fg3);
+}
+
+.work-card-title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--fg);
+  line-height: 1.3;
+}
+
+.work-card-desc {
+  font-size: 0.88rem;
+  color: var(--fg2);
+  line-height: 1.55;
+  flex: 1;
+}
+
+.ba-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.ba-pill {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 0.25rem 0.65rem;
+  border-radius: 100px;
+  background: var(--bg3);
+  color: var(--fg2);
+}
+.ba-pill.after { background: rgba(74,158,255,0.12); color: var(--accent); }
+
+/* === SERVICES === */
+#services { background: var(--bg2); }
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 1.25rem;
+}
+
+.service-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  transition: border-color 0.2s;
+}
+.service-card:hover { border-color: rgba(74,158,255,0.3); }
+
+.service-name {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.service-price {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.service-desc {
+  font-size: 0.88rem;
+  color: var(--fg2);
+  line-height: 1.6;
+}
+
+.service-free {
+  grid-column: 1 / -1;
+  background: rgba(74,158,255,0.06);
+  border-color: rgba(74,158,255,0.2);
+  flex-direction: row;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+@media (max-width: 600px) {
+  .service-free { flex-direction: column; align-items: flex-start; }
+}
+
+.service-free .service-free-icon {
+  font-size: 2rem;
+  flex-shrink: 0;
+}
+
+.service-free .service-free-text h3 {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--fg);
+  margin-bottom: 0.3rem;
+}
+.service-free .service-free-text p {
+  font-size: 0.88rem;
+  color: var(--fg2);
+}
+
+/* === MIXING + MASTERING === */
+#also { background: var(--bg); }
+
+.also-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+@media (max-width: 600px) {
+  .also-grid { grid-template-columns: 1fr; }
+}
+
+.also-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 2rem;
+}
+
+.also-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--fg);
+  margin-bottom: 1rem;
+}
+
+.also-card p {
+  font-size: 0.9rem;
+  color: var(--fg2);
+  line-height: 1.65;
+}
+
+/* === ABOUT === */
+#about { background: var(--bg2); }
+
+.about-inner { max-width: 700px; }
+
+.about-inner p {
+  font-size: 1rem;
+  color: var(--fg2);
+  line-height: 1.75;
+  margin-bottom: 1.2rem;
+}
+
+.about-inner p:last-child { margin-bottom: 0; }
+
+.about-highlight {
+  color: var(--fg);
+  font-weight: 500;
+}
+
+/* === CONTACT / CTA === */
+#contact {
+  background: var(--bg);
+  text-align: center;
+}
+
+#contact .section-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#contact .section-title { margin-bottom: 0.75rem; }
+#contact .section-lead { text-align: center; margin-bottom: 2rem; }
+
+.contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+  padding: 0.9rem 2rem;
+  border-radius: 100px;
+  transition: background 0.2s, transform 0.15s;
+}
+.contact-link:hover { background: var(--accent2); transform: translateY(-1px); }
+
+/* === FOOTER === */
+footer {
+  border-top: 1px solid var(--border);
+  padding-block: 2rem;
+  padding-left: max(24px, env(safe-area-inset-left, 0px));
+  padding-right: max(24px, env(safe-area-inset-right, 0px));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.footer-brand {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--fg2);
+}
+
+.footer-copy {
+  font-size: 0.8rem;
+  color: var(--fg3);
+}
+
+html { scroll-behavior: smooth; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+@media (max-width: 600px) {
+  .nav-links { gap: 1rem; }
+  .nav-links a { font-size: 0.72rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Fizpolsky</a>
+  <ul class="nav-links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+
+  <div class="hero-visual">
+    <div class="studio-graphic">
+      <svg viewBox="0 0 600 700" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMaxYMid slice">
+        <g fill="#4a9eff">
+          <rect x="30"  y="300" width="18" height="250" rx="4" opacity="0.4"/>
+          <rect x="58"  y="220" width="18" height="330" rx="4" opacity="0.5"/>
+          <rect x="86"  y="160" width="18" height="390" rx="4" opacity="0.6"/>
+          <rect x="114" y="260" width="18" height="290" rx="4" opacity="0.4"/>
+          <rect x="142" y="130" width="18" height="420" rx="4" opacity="0.7"/>
+          <rect x="170" y="200" width="18" height="350" rx="4" opacity="0.5"/>
+          <rect x="198" y="300" width="18" height="250" rx="4" opacity="0.3"/>
+          <rect x="226" y="180" width="18" height="370" rx="4" opacity="0.6"/>
+          <rect x="254" y="250" width="18" height="300" rx="4" opacity="0.4"/>
+          <rect x="282" y="100" width="18" height="450" rx="4" opacity="0.8"/>
+          <rect x="310" y="220" width="18" height="330" rx="4" opacity="0.5"/>
+          <rect x="338" y="310" width="18" height="240" rx="4" opacity="0.3"/>
+          <rect x="366" y="150" width="18" height="400" rx="4" opacity="0.6"/>
+          <rect x="394" y="270" width="18" height="280" rx="4" opacity="0.4"/>
+          <rect x="422" y="190" width="18" height="360" rx="4" opacity="0.5"/>
+          <rect x="450" y="230" width="18" height="320" rx="4" opacity="0.4"/>
+          <rect x="478" y="340" width="18" height="210" rx="4" opacity="0.3"/>
+          <rect x="506" y="140" width="18" height="410" rx="4" opacity="0.6"/>
+          <rect x="534" y="280" width="18" height="270" rx="4" opacity="0.4"/>
+          <rect x="562" y="200" width="18" height="350" rx="4" opacity="0.5"/>
+        </g>
+        <polyline
+          points="0,350 30,320 60,290 90,350 120,260 150,310 180,350 210,280 240,340 270,250 300,310 330,350 360,270 390,330 420,290 450,350 480,300 510,340 540,280 570,350 600,320"
+          fill="none" stroke="#4a9eff" stroke-width="2" opacity="0.3"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">Audio Engineer · Bern, Switzerland</p>
+    <h1 class="hero-title">I'm Filip.<br>Audio engineer focused on <em>clarity</em> and emotion</h1>
+    <p class="hero-body">If you film weddings, travel, food, vlogs or any outdoor content — you know the problem. Wind. Café noise. Street sounds. Bad acoustics. I specialise in cleaning up and lifting exactly that kind of audio, so your content sounds professional without you touching a single setting.</p>
+    <a href="#contact" class="hero-cta">Get a free assessment →</a>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+  <div class="section-inner">
+    <p class="section-label">My Work</p>
+    <h2 class="section-title">Before &amp; After</h2>
+    <p class="section-lead">Real examples of audio transformation — from raw, noisy recordings to clean, professional sound.</p>
+
+    <div class="work-grid">
+
+      <div class="work-card">
+        <span class="work-card-label">Speech Enhancement</span>
+        <h3 class="work-card-title">Voice clarity from noisy room recording</h3>
+        <p class="work-card-desc">Dialogue enhanced, background noise floor reduced, voice brought forward in the mix.</p>
+        <div class="ba-row">
+          <span class="ba-pill">Before</span>
+          <span class="ba-pill after">After</span>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <span class="work-card-label">Wind Removal</span>
+        <h3 class="work-card-title">Wind muting your voice outdoors?</h3>
+        <p class="work-card-desc">Wind completely removed, dialogue fully restored — sounds like it was recorded indoors.</p>
+        <div class="ba-row">
+          <span class="ba-pill">Before</span>
+          <span class="ba-pill after">After</span>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <span class="work-card-label">Background Cleanup</span>
+        <h3 class="work-card-title">Filming in a café, street or busy location?</h3>
+        <p class="work-card-desc">Background noise suppressed, voice pushed forward — your words come through clearly.</p>
+        <div class="ba-row">
+          <span class="ba-pill">Before</span>
+          <span class="ba-pill after">After</span>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <span class="work-card-label">Mic Problems</span>
+        <h3 class="work-card-title">Mic too close, too far, or caught in the rain?</h3>
+        <p class="work-card-desc">Noise floor reduced, voice restored — correcting placement errors after the fact.</p>
+        <div class="ba-row">
+          <span class="ba-pill">Before</span>
+          <span class="ba-pill after">After</span>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <span class="work-card-label">Wedding · Live Music</span>
+        <h3 class="work-card-title">Violin blended over backing track</h3>
+        <p class="work-card-desc">Live instrument layered naturally over a produced backing — sounds intentional and cohesive.</p>
+        <div class="ba-row">
+          <span class="ba-pill">Before</span>
+          <span class="ba-pill after">After</span>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <span class="work-card-label">Full Mix</span>
+        <h3 class="work-card-title">Raw tracks to full mix — Wicked cover</h3>
+        <p class="work-card-desc">From raw multitrack to finished, balanced mix with depth, dynamics, and emotion.</p>
+        <div class="ba-row">
+          <span class="ba-pill">Before</span>
+          <span class="ba-pill after">After</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <p class="section-label">Services</p>
+    <h2 class="section-title">What I offer</h2>
+    <p class="section-lead">Priced by the complexity of the problem, not by the hour.</p>
+
+    <div class="services-grid">
+
+      <div class="service-card">
+        <div class="service-name">Spot Audio Repair</div>
+        <div class="service-price">From $25</div>
+        <p class="service-desc">Fixing specific problem sections — wind, noise, or bad recordings in individual parts of a video.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-name">Short-form Cleanup</div>
+        <div class="service-price">From $25</div>
+        <p class="service-desc">Audio enhancement for Reels, Shorts, TikToks, and other short-form content.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-name">Standard Content Cleanup</div>
+        <div class="service-price">From $55</div>
+        <p class="service-desc">Audio cleanup for typical talking-head or dialogue-based content, improving clarity and consistency.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-name">Advanced Audio Restoration</div>
+        <div class="service-price">From $150</div>
+        <p class="service-desc">Full cleanup for difficult recordings: wind, distortion, inconsistent environments. Includes full EQ, compression, dialogue enhancement, volume &amp; scene balance.</p>
+      </div>
+
+      <div class="service-card service-free">
+        <div class="service-free-icon">🎧</div>
+        <div class="service-free-text">
+          <h3>Free Assessment</h3>
+          <p>Not sure what you need — or if there even is a problem? Send your audio anyway. I'll take a listen and tell you honestly.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- MIXING + MASTERING -->
+<section id="also">
+  <div class="section-inner">
+    <p class="section-label">And Also…</p>
+    <h2 class="section-title">Mixing &amp; Mastering</h2>
+    <p class="section-lead">Beyond cleanup — full production services for your original music.</p>
+
+    <div class="also-grid">
+
+      <div class="also-card">
+        <h3>Mixing</h3>
+        <p>I take your raw tracks and blend them into a cohesive, balanced piece. Level balancing, EQ, compression, spatial effects, and depth — so every element has its place and the song feels intentional and polished.</p>
+      </div>
+
+      <div class="also-card">
+        <h3>Mastering</h3>
+        <p>The final step before release. I optimise the overall sound for loudness, clarity, and consistency across different playback systems — from headphones to club speakers — while preserving the dynamics and emotion of the mix.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <p class="section-label">About Me</p>
+    <h2 class="section-title">Filip Sobkowski</h2>
+
+    <div class="about-inner">
+      <p>My name is Filip Sobkowski, based in <span class="about-highlight">Bern, Switzerland</span>, originally from Poland. My journey with audio started early, helping my father at local events — festivals, weddings, proms, and theatre productions. Years of watching and assisting him with live sound gave me a strong foundation in understanding how audio works in real-world environments.</p>
+
+      <p>In 2012, I moved to London, where I joined several bands and took on the role of live sound engineer during performances. Alongside music, years of working in pubs and restaurants helped me develop strong communication and people skills — something I value deeply when working with artists and clients.</p>
+
+      <p>In 2023, I graduated from the <span class="about-highlight">London School Academy</span>, specialising in Mixing and Mastering. My learning was guided by a mentor whose work includes artists such as <span class="about-highlight">U2, Adele, Dua Lipa, Rolling Stones</span> and more — giving me insight into professional techniques used at the highest level of the industry.</p>
+
+      <p>Today, I focus on audio enhancement, cleanup and restoration, and mixing — helping transform recordings into clear, professional-sounding audio, tracks, and songs.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <p class="section-label">Get in Touch</p>
+    <h2 class="section-title">Let's work together</h2>
+    <p class="section-lead">Send me your audio — raw, noisy, imperfect. I'll tell you what's possible and what it costs.</p>
+    <a class="contact-link" href="mailto:hello@fizpolsky.com">Send your audio →</a>
+    <p style="margin-top:1rem; font-size:0.82rem; color:var(--fg3);">hello@fizpolsky.com</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-brand">Fizpolsky</span>
+  <span class="footer-copy">© 2024 Filip Sobkowski · Bern, Switzerland</span>
+</footer>
+
+</body>
+</html>
