@@ -315,6 +315,49 @@ section {
 }
 .ba-pill.after { background: rgba(74,158,255,0.12); color: var(--accent); }
 
+
+/* === A/B PLAYER === */
+.ab { display: flex; flex-direction: column; gap: 0.75rem; }
+.ab-toggle {
+  display: inline-flex;
+  align-self: flex-start;
+  background: var(--bg3);
+  border-radius: 100px;
+  padding: 3px;
+}
+.ab-v {
+  font: 600 0.72rem/1 var(--font-body);
+  letter-spacing: 0.04em;
+  padding: 0.45rem 1rem;
+  border: 0;
+  border-radius: 100px;
+  background: transparent;
+  color: var(--fg2);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.ab-v.active { background: var(--accent); color: #fff; }
+.ab-v:focus-visible, .ab-play:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ab-bar { display: flex; align-items: center; gap: 0.75rem; }
+.ab-play {
+  flex: 0 0 auto;
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--bg3);
+  color: var(--fg);
+  display: grid; place-items: center;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+.ab-play:hover { border-color: var(--accent); }
+.ab-play svg { fill: currentColor; }
+.ab-play .ico-pause { display: none; }
+.ab.playing .ab-play .ico-play { display: none; }
+.ab.playing .ab-play .ico-pause { display: inline; }
+.ab-seek { flex: 1; min-width: 0; accent-color: var(--accent); height: 4px; cursor: pointer; }
+.ab-time { flex: 0 0 auto; font-size: 0.75rem; color: var(--fg3); font-variant-numeric: tabular-nums; min-width: 2.4em; text-align: right; }
+
 /* === SERVICES === */
 #services { background: var(--bg2); }
 
@@ -579,9 +622,18 @@ html { scroll-behavior: smooth; }
         <span class="work-card-label">Speech Enhancement</span>
         <h3 class="work-card-title">Voice clarity from noisy room recording</h3>
         <p class="work-card-desc">Dialogue enhanced, background noise floor reduced, voice brought forward in the mix.</p>
-        <div class="ba-row">
-          <span class="ba-pill">Before</span>
-          <span class="ba-pill after">After</span>
+        <div class="ab" data-before="audio/speech-before.mp3" data-after="audio/speech-after.mp3">
+          <div class="ab-toggle" role="group" aria-label="Choose version">
+            <button type="button" class="ab-v active" data-v="before" aria-pressed="true">Before</button>
+            <button type="button" class="ab-v" data-v="after" aria-pressed="false">After</button>
+          </div>
+          <div class="ab-bar">
+            <button type="button" class="ab-play" aria-label="Play">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="ico-play" d="M8 5v14l11-7z"/><path class="ico-pause" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+            </button>
+            <input type="range" class="ab-seek" min="0" max="1000" value="0" aria-label="Seek">
+            <span class="ab-time">0:00</span>
+          </div>
         </div>
       </div>
 
@@ -589,9 +641,18 @@ html { scroll-behavior: smooth; }
         <span class="work-card-label">Wind Removal</span>
         <h3 class="work-card-title">Wind muting your voice outdoors?</h3>
         <p class="work-card-desc">Wind completely removed, dialogue fully restored — sounds like it was recorded indoors.</p>
-        <div class="ba-row">
-          <span class="ba-pill">Before</span>
-          <span class="ba-pill after">After</span>
+        <div class="ab" data-before="audio/wind-before.mp3" data-after="audio/wind-after.mp3">
+          <div class="ab-toggle" role="group" aria-label="Choose version">
+            <button type="button" class="ab-v active" data-v="before" aria-pressed="true">Before</button>
+            <button type="button" class="ab-v" data-v="after" aria-pressed="false">After</button>
+          </div>
+          <div class="ab-bar">
+            <button type="button" class="ab-play" aria-label="Play">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="ico-play" d="M8 5v14l11-7z"/><path class="ico-pause" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+            </button>
+            <input type="range" class="ab-seek" min="0" max="1000" value="0" aria-label="Seek">
+            <span class="ab-time">0:00</span>
+          </div>
         </div>
       </div>
 
@@ -599,9 +660,18 @@ html { scroll-behavior: smooth; }
         <span class="work-card-label">Background Cleanup</span>
         <h3 class="work-card-title">Filming in a café, street or busy location?</h3>
         <p class="work-card-desc">Background noise suppressed, voice pushed forward — your words come through clearly.</p>
-        <div class="ba-row">
-          <span class="ba-pill">Before</span>
-          <span class="ba-pill after">After</span>
+        <div class="ab" data-before="audio/background-before.mp3" data-after="audio/background-after.mp3">
+          <div class="ab-toggle" role="group" aria-label="Choose version">
+            <button type="button" class="ab-v active" data-v="before" aria-pressed="true">Before</button>
+            <button type="button" class="ab-v" data-v="after" aria-pressed="false">After</button>
+          </div>
+          <div class="ab-bar">
+            <button type="button" class="ab-play" aria-label="Play">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="ico-play" d="M8 5v14l11-7z"/><path class="ico-pause" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+            </button>
+            <input type="range" class="ab-seek" min="0" max="1000" value="0" aria-label="Seek">
+            <span class="ab-time">0:00</span>
+          </div>
         </div>
       </div>
 
@@ -609,9 +679,18 @@ html { scroll-behavior: smooth; }
         <span class="work-card-label">Mic Problems</span>
         <h3 class="work-card-title">Mic too close, too far, or caught in the rain?</h3>
         <p class="work-card-desc">Noise floor reduced, voice restored — correcting placement errors after the fact.</p>
-        <div class="ba-row">
-          <span class="ba-pill">Before</span>
-          <span class="ba-pill after">After</span>
+        <div class="ab" data-before="audio/mic-before.mp3" data-after="audio/mic-after.mp3">
+          <div class="ab-toggle" role="group" aria-label="Choose version">
+            <button type="button" class="ab-v active" data-v="before" aria-pressed="true">Before</button>
+            <button type="button" class="ab-v" data-v="after" aria-pressed="false">After</button>
+          </div>
+          <div class="ab-bar">
+            <button type="button" class="ab-play" aria-label="Play">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="ico-play" d="M8 5v14l11-7z"/><path class="ico-pause" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+            </button>
+            <input type="range" class="ab-seek" min="0" max="1000" value="0" aria-label="Seek">
+            <span class="ab-time">0:00</span>
+          </div>
         </div>
       </div>
 
@@ -619,9 +698,18 @@ html { scroll-behavior: smooth; }
         <span class="work-card-label">Wedding · Live Music</span>
         <h3 class="work-card-title">Violin blended over backing track</h3>
         <p class="work-card-desc">Live instrument layered naturally over a produced backing — sounds intentional and cohesive.</p>
-        <div class="ba-row">
-          <span class="ba-pill">Before</span>
-          <span class="ba-pill after">After</span>
+        <div class="ab" data-before="audio/violin-before.mp3" data-after="audio/violin-after.mp3">
+          <div class="ab-toggle" role="group" aria-label="Choose version">
+            <button type="button" class="ab-v active" data-v="before" aria-pressed="true">Before</button>
+            <button type="button" class="ab-v" data-v="after" aria-pressed="false">After</button>
+          </div>
+          <div class="ab-bar">
+            <button type="button" class="ab-play" aria-label="Play">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="ico-play" d="M8 5v14l11-7z"/><path class="ico-pause" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+            </button>
+            <input type="range" class="ab-seek" min="0" max="1000" value="0" aria-label="Seek">
+            <span class="ab-time">0:00</span>
+          </div>
         </div>
       </div>
 
@@ -629,9 +717,18 @@ html { scroll-behavior: smooth; }
         <span class="work-card-label">Full Mix</span>
         <h3 class="work-card-title">Raw tracks to full mix — Wicked cover</h3>
         <p class="work-card-desc">From raw multitrack to finished, balanced mix with depth, dynamics, and emotion.</p>
-        <div class="ba-row">
-          <span class="ba-pill">Before</span>
-          <span class="ba-pill after">After</span>
+        <div class="ab" data-before="audio/mix-before.mp3" data-after="audio/mix-after.mp3">
+          <div class="ab-toggle" role="group" aria-label="Choose version">
+            <button type="button" class="ab-v active" data-v="before" aria-pressed="true">Before</button>
+            <button type="button" class="ab-v" data-v="after" aria-pressed="false">After</button>
+          </div>
+          <div class="ab-bar">
+            <button type="button" class="ab-play" aria-label="Play">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="ico-play" d="M8 5v14l11-7z"/><path class="ico-pause" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+            </button>
+            <input type="range" class="ab-seek" min="0" max="1000" value="0" aria-label="Seek">
+            <span class="ab-time">0:00</span>
+          </div>
         </div>
       </div>
 
@@ -741,6 +838,95 @@ html { scroll-behavior: smooth; }
   <span class="footer-brand">Fizpolsky</span>
   <span class="footer-copy">© 2024 Filip Sobkowski · Bern, Switzerland</span>
 </footer>
+
+
+<script>
+(function () {
+  var players = [];
+  function fmt(t) { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); }
+
+  document.querySelectorAll('.ab').forEach(function (root) {
+    var tracks = { before: new Audio(), after: new Audio() };
+    tracks.before.src = root.dataset.before;
+    tracks.after.src = root.dataset.after;
+    tracks.before.preload = tracks.after.preload = 'none';
+    var current = 'before';
+    var playBtn = root.querySelector('.ab-play');
+    var seek = root.querySelector('.ab-seek');
+    var time = root.querySelector('.ab-time');
+    var versionBtns = root.querySelectorAll('.ab-v');
+    var dragging = false;
+
+    function other() { return current === 'before' ? 'after' : 'before'; }
+    function dur() { return tracks[current].duration || 0; }
+    function applyVolumes() { tracks[current].volume = 1; tracks[other()].volume = 0; }
+    function sync() { tracks[other()].currentTime = tracks[current].currentTime; }
+    function isPlaying() { return !tracks[current].paused; }
+
+    function setPlaying(on) { root.classList.toggle('playing', on); playBtn.setAttribute('aria-label', on ? 'Pause' : 'Play'); }
+
+    function pauseAll() { tracks.before.pause(); tracks.after.pause(); setPlaying(false); }
+
+    function play() {
+      players.forEach(function (p) { if (p !== api) p.pause(); });
+      applyVolumes();
+      sync();
+      var a = tracks.before.play(), b = tracks.after.play();
+      [a, b].forEach(function (pr) { if (pr && pr.catch) pr.catch(function () { setPlaying(false); }); });
+      setPlaying(true);
+    }
+
+    playBtn.addEventListener('click', function () { isPlaying() ? pauseAll() : play(); });
+
+    versionBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var v = btn.dataset.v;
+        if (v === current) return;
+        var t = tracks[current].currentTime;
+        current = v;
+        tracks[current].currentTime = t;
+        applyVolumes();
+        versionBtns.forEach(function (b) {
+          var on = b === btn;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+      });
+    });
+
+    seek.addEventListener('input', function () {
+      dragging = true;
+      var t = (seek.value / 1000) * dur();
+      tracks.before.currentTime = tracks.after.currentTime = t;
+      time.textContent = fmt(t);
+    });
+    seek.addEventListener('change', function () { dragging = false; });
+
+    function tick() {
+      if (!dragging && dur()) {
+        seek.value = (tracks[current].currentTime / dur()) * 1000;
+        time.textContent = fmt(tracks[current].currentTime);
+      }
+      // keep both versions aligned so switching is seamless
+      if (isPlaying() && Math.abs(tracks.before.currentTime - tracks.after.currentTime) > 0.08) sync();
+    }
+    tracks.before.addEventListener('timeupdate', function () { if (current === 'before') tick(); });
+    tracks.after.addEventListener('timeupdate', function () { if (current === 'after') tick(); });
+
+    function ended() {
+      pauseAll();
+      tracks.before.currentTime = tracks.after.currentTime = 0;
+      seek.value = 0;
+      time.textContent = '0:00';
+    }
+    tracks.before.addEventListener('ended', ended);
+    tracks.after.addEventListener('ended', ended);
+
+    var api = { pause: pauseAll };
+    players.push(api);
+  });
+})();
+</script>
 
 </body>
 </html>
